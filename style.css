@@ -174,10 +174,12 @@ button { font-family: var(--display); cursor: pointer; }
 .legion-tok text { font-family: var(--ui); font-weight: 800; font-size: 8.5px; fill: #fff; text-anchor: middle; }
 .fort-tok path { fill: #d9c9a3; stroke: #3a2a18; stroke-width: 1; }
 .pawn { transition: transform calc(.7s / var(--speed)) cubic-bezier(.45, .05, .25, 1); pointer-events: none; }
-.pawn .body { stroke: #fff; stroke-width: 1.2; }
+.pawn .body { stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
 .pawn.active .halo { opacity: 1; }
-.pawn .halo { fill: none; stroke: var(--gold2); stroke-width: 2; opacity: 0; animation: pulse 1.2s infinite; transform-box: fill-box; transform-origin: center; }
-.pawn .lt { font-family: var(--display); font-size: 6.5px; font-weight: 900; fill: #fff; text-anchor: middle; }
+.pawn .halo { fill: rgba(243, 215, 122, .25); stroke: #fff3b0; stroke-width: 2.5; opacity: 0; animation: pulse 1.2s infinite; transform-box: fill-box; transform-origin: center; }
+.pawn .lt { font-family: var(--ui); font-size: 8.5px; font-weight: 900; fill: #111; text-anchor: middle; }
+.pawn .pn { font-family: var(--ui); font-size: 7px; font-weight: 900; fill: #111; text-anchor: middle; }
+.pawn:not(.active) { opacity: .92; }
 
 /* fx */
 .fx-ring { fill: none; stroke-width: 3; animation: ring calc(.9s / var(--speed)) ease-out forwards; transform-box: fill-box; transform-origin: center; }
@@ -386,8 +388,8 @@ button { font-family: var(--display); cursor: pointer; }
 .obj-star { fill: #f3d77a; stroke: #5a4410; stroke-width: 1; }
 .obj-star.done { fill: #7bd36b; stroke: #1f4d14; }
 .hq-tok path { stroke: #1a1a12; stroke-width: 1; }
-.div-tok rect { stroke: #f1e7c8; stroke-width: 1; }
-.div-tok text { font-family: var(--ui); font-weight: 800; font-size: 8.5px; fill: #fff; text-anchor: middle; }
+.div-tok .dbox { stroke: #fff; stroke-width: 1.8; }
+.div-tok text { font-family: var(--ui); font-weight: 900; font-size: 11.5px; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #000; stroke-width: 2px; }
 .force-chip { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 5px; border-radius: 9px; background: #191c15; border: 1px solid #3e4433; white-space: nowrap; cursor: pointer; }
 .force-chip svg { width: 18px; height: 18px; }
 .force-chip .tn { font-family: var(--display); font-size: 11.5px; letter-spacing: .03em; }

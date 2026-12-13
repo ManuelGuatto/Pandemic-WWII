@@ -1,5 +1,5 @@
 // ============================================================
-//  FORTRESS EUROPE 1943 — interface, map rendering, animations
+//  FORTRESS EUROPE — interface, map rendering, animations
 // ============================================================
 (() => {
   'use strict';
@@ -28,7 +28,7 @@
   const roleColor = r => ROLES[r].color;
   const fColor = f => FORCES[f].color;
   const regColor = r => REGION_COLORS[r];
-  const divColor = () => G && G.side === 'axis' ? '#5b6168' : '#2f6fd6';
+  const divColor = () => G && G.side === 'axis' ? '#2b3036' : '#1f5fd0';
 
   // ---------------- sound ----------------
   let AC = null;
@@ -72,7 +72,7 @@
     document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t(e.dataset.i18n); });
     document.querySelectorAll('[data-i18n-title]').forEach(e => { e.title = t(e.dataset.i18nTitle); });
     const lb = $('#btnLang'); if (lb) lb.textContent = I.lang === 'it' ? 'EN' : 'IT';
-    document.title = t('title.game') + ' 1943';
+    document.title = I.lang === 'it' ? 'Fortezza Europa' : 'Fortress Europe';
   }
   function miniMap(scen, side) {
     const Sc = D.SCEN[scen];
@@ -269,7 +269,7 @@
   }
 
   // ---------------- pan & zoom ----------------
-  function applyVB() { map.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+  function applyVB() { map.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); placePawns(); }
   function fit() { const Sc = S(); vb = { x: 0, y: 0, w: Sc.W, h: Sc.H }; applyVB(); }
   function zoom(f, cx, cy) {
     const Sc = S(); const nw = Math.max(220, Math.min(Sc.W * 1.3, vb.w * f)); const k = nw / vb.w;
@@ -302,6 +302,25 @@
 
   // ---------------- map: dynamic ----------------
   const SLOTS = (() => { const s = []; [200, 240, 280, 320, 0, 160, 20].forEach(a => s.push([17, a])); [190, 215, 240, 265, 290, 315, 340, 5, 175].forEach(a => s.push([26, a])); return s.map(([r, a]) => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r]); })();
+  const PIN = 'M0 0 C-3 -6 -10 -11 -10 -20 A10 10 0 1 1 10 -20 C10 -11 3 -6 0 0 Z';
+  function pawnScale() {
+    const r = map.getBoundingClientRect(); if (!r.width) return 1.3;
+    const ratio = Math.max(vb.w / r.width, vb.h / r.height);
+    return Math.max(1, Math.min(2.8, 1.25 * ratio));
+  }
+  function placePawns() {
+    if (!G || !L.pawns) return;
+    const Sc = S(), sc = pawnScale(), byCity = {};
+    G.players.forEach(p => (byCity[p.city] = byCity[p.city] || []).push(p.idx));
+    G.players.forEach(p => {
+      const g = document.getElementById('pawn-' + p.idx); if (!g) return;
+      const list = byCity[p.city], i = list.indexOf(p.idx), n = list.length, C = Sc.C[p.city];
+      g.style.transform = `translate(${C.x + (i - (n - 1) / 2) * 15 * sc}px, ${C.y - 6}px)`;
+      g.firstChild.setAttribute('transform', `scale(${sc.toFixed(2)})`);
+      g.classList.toggle('active', p.idx === G.curIdx && !G.over);
+      if (p.idx === G.curIdx && L.pawns.lastChild !== g) L.pawns.appendChild(g);
+    });
+  }
   function renderMap() {
     const Sc = S();
     // rails
@@ -350,27 +369,30 @@
       }
       const dv = G.divs[c];
       if (dv > 0) {
-        const g = svg('g', { class: 'div-tok' + (dv > prev.divs[c] ? ' pop' : ''), transform: 'translate(0 17)' }, grp);
-        svg('rect', { x: -7, y: -6, width: 14, height: 12, rx: 2, fill: divColor() }, g);
-        svg('path', { d: 'M-7-6L7 6M7-6L-7 6', stroke: '#f1e7c8', 'stroke-width': .8, opacity: .7 }, g);
-        const tx = svg('text', { y: 3 }, g); tx.textContent = dv;
+        const g = svg('g', { class: 'div-tok' + (dv > prev.divs[c] ? ' pop' : ''), transform: 'translate(0 18)' }, grp);
+        svg('rect', { x: -11.5, y: -8, width: 23, height: 16, rx: 3, fill: '#111', transform: 'translate(1 1.5)', opacity: .55 }, g);
+        svg('rect', { x: -11.5, y: -8, width: 23, height: 16, rx: 3, fill: divColor(), class: 'dbox' }, g);
+        svg('path', { d: 'M-11.5-8L-3 0-11.5 8M11.5-8L3 0 11.5 8', stroke: '#fff', 'stroke-width': 1, opacity: .5, fill: 'none' }, g);
+        const tx = svg('text', { y: 4.2 }, g); tx.textContent = dv;
       }
       prev.divs[c] = dv;
     }
     // pawns
-    const byCity = {}; G.players.forEach(p => (byCity[p.city] = byCity[p.city] || []).push(p.idx));
     G.players.forEach(p => {
-      let g = document.getElementById('pawn-' + p.idx);
-      if (!g) {
-        g = svg('g', { class: 'pawn', id: 'pawn-' + p.idx }, L.pawns);
-        svg('circle', { cy: -17, r: 10, class: 'halo' }, g);
-        svg('path', { d: 'M0 0 L-6 -12 A7.6 7.6 0 1 1 6 -12 Z', class: 'body', fill: roleColor(p.role), filter: 'url(#glow)' }, g);
-        const tx = svg('text', { y: -13.5, class: 'lt', 'font-size': 8 }, g); tx.textContent = ROLES[p.role].icon;
-      }
-      const list = byCity[p.city], i = list.indexOf(p.idx), n = list.length, C = Sc.C[p.city];
-      g.style.transform = `translate(${C.x + (i - (n - 1) / 2) * 12}px, ${C.y - 8}px)`;
-      g.classList.toggle('active', p.idx === G.curIdx && !G.over);
+      if (document.getElementById('pawn-' + p.idx)) return;
+      const g = svg('g', { class: 'pawn', id: 'pawn-' + p.idx }, L.pawns);
+      const inner = svg('g', { class: 'pawn-in' }, g);
+      svg('ellipse', { cx: 0, cy: 0, rx: 7, ry: 2.6, fill: 'rgba(0,0,0,.45)' }, inner);
+      svg('circle', { cy: -20, r: 13, class: 'halo' }, inner);
+      svg('path', { d: PIN, fill: '#111', stroke: '#111', 'stroke-width': 4.2, 'stroke-linejoin': 'round' }, inner);
+      svg('path', { d: PIN, class: 'body', fill: roleColor(p.role) }, inner);
+      svg('circle', { cy: -20, r: 6.4, fill: '#fff', opacity: .95 }, inner);
+      const tx = svg('text', { y: -16.8, class: 'lt' }, inner); tx.textContent = ROLES[p.role].icon;
+      const bg = svg('g', { transform: 'translate(8 -29)' }, inner);
+      svg('circle', { r: 5.2, fill: '#f3d77a', stroke: '#111', 'stroke-width': 1.2 }, bg);
+      const nt = svg('text', { y: 2.6, class: 'pn' }, bg); nt.textContent = p.idx + 1;
     });
+    placePawns();
     for (const c of Sc.CITY_IDS) {
       const e = document.getElementById('city-' + c); const tg = mode && mode.targets;
       e.classList.toggle('targetable', !!(tg && tg.includes(c))); e.classList.toggle('dim', !!(tg && !tg.includes(c)));

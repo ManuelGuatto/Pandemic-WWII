@@ -1,5 +1,5 @@
 // ============================================================
-//  FORTRESS EUROPE 1943 — scenario data (maps, forces, roles, events)
+//  FORTRESS EUROPE — scenario data (maps, forces, roles, events)
 // ============================================================
 (function (root) {
   // ---- forces (enemy unit types) ----
@@ -121,7 +121,7 @@
     },
     france: {
       id: 'france', lon0: -5.6, lat1: 52.4, ky: 110, kx: 71.916, W: 975, H: 710,
-      labelUp: ['cherbourg', 'utah', 'omaha', 'juno', 'sword', 'lehavre', 'dieppe', 'boulogne', 'calais', 'anvers'],
+      labelUp: ['cherbourg', 'utah', 'omaha', 'juno', 'sword', 'lehavre', 'dieppe', 'boulogne', 'calais', 'anvers', 'saintmalo'],
       capital: 'paris', objectives: ['cherbourg', 'rennes', 'paris', 'anvers'],
       regionNation: { r1: 'de', r2: 'de', r3: 'de', r4: 'de' },
       cities: [
@@ -171,13 +171,13 @@
       },
       axis: {
         enemies: {
-          us: { supply: [-1.5, 50.35], label: 'Task Force Ovest', paths: [
+          us: { supply: [-1.75, 50.72], label: 'Task Force Ovest', paths: [
             ['utah', 'cherbourg'], ['omaha', 'saintlo', 'avranches', 'rennes', 'lemans', 'chartres', 'paris'],
             ['omaha', 'saintlo', 'avranches', 'saintmalo', 'brest']] },
-          uk: { supply: [0.55, 50.3], label: 'Task Force Est', paths: [
+          uk: { supply: [0.2, 50.78], label: 'Task Force Est', paths: [
             ['sword', 'caen', 'evreux', 'rouen', 'amiens', 'lille', 'bruxelles', 'anvers'], ['sword', 'lehavre'],
             ['sword', 'caen', 'falaise', 'lemans', 'tours', 'orleans']] },
-          ca: { supply: [-0.5, 50.45], label: 'Forza J', paths: [
+          ca: { supply: [-0.75, 50.95], label: 'Forza J', paths: [
             ['juno', 'caen', 'evreux', 'rouen', 'dieppe', 'boulogne', 'calais'], ['juno', 'caen', 'falaise']] },
         },
         gold: [['us', 'utah'], ['us', 'omaha'], ['uk', 'sword'], ['ca', 'juno'], ['us', 'saintlo'], ['uk', 'caen'], ['ca', 'caen'], ['uk', 'lehavre'], ['ca', 'falaise'], ['us', 'avranches']],

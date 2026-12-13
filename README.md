@@ -1,16 +1,16 @@
-# Fortezza Europa 1943 · Fortress Europe 1943
+# Fortezza Europa · Fortress Europe
 
-Un gioco cooperativo nello stile di **Pandemic**, ambientato nel 1943, giocabile nel browser su computer, tablet e telefono. Non serve nessuna installazione: sono solo file HTML, CSS e JavaScript.
+Un gioco cooperativo nello stile di **Pandemic**, ambientato nel 1943–44, giocabile nel browser su computer, tablet e telefono. Non serve nessuna installazione: sono solo file HTML, CSS e JavaScript.
 
-*A cooperative game in the style of Pandemic, set in 1943. Italian and English.*
+*A cooperative game in the style of Pandemic, set in 1943–44. Italian and English.*
 
 ## Come si gioca
 1. **Scegli lo schieramento.**
-   - **Alleati:** sbarca, avanza e *consolida* gli obiettivi (capitale compresa) prima che finisca il mazzo, cioè prima della fine del 1943.
+   - **Alleati:** sbarca, avanza e *consolida* gli obiettivi (capitale compresa) prima che finisca il mazzo, cioè prima della fine dell'anno.
    - **Asse:** difendi le coste e tieni la capitale finché il mazzo non si esaurisce, oppure ricaccia in mare gli Alleati.
 2. **Scegli lo scenario.**
    - **Italia 1943:** Sicilia, Stretto di Messina, Salerno, Anzio, Roma.
-   - **Francia 1943:** ipotesi storica con lo sbarco in Normandia anticipato di un anno, verso Parigi e Anversa.
+   - **Francia 1944:** lo sbarco in Normandia, verso Parigi e Anversa.
 3. **Imposta la partita:** quattro livelli di difficoltà (Recluta, Veterano, Eroico, Leggenda) e da 1 a 4 comandanti a turni, con ruoli casuali o scelti.
 
 ## Cosa c'è

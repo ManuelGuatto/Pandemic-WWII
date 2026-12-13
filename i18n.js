@@ -1,5 +1,5 @@
 // ============================================================
-//  FORTRESS EUROPE 1943 — translations (Italiano / English)
+//  FORTRESS EUROPE — translations (Italiano / English)
 // ============================================================
 (function (root) {
   const D = (typeof module !== 'undefined') ? require('./data.js') : root.DATA;
@@ -7,6 +7,7 @@
   let ctx = { side: 'allies', scen: 'italy' };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const cityName = id => { for (const S of Object.values(D.SCEN)) if (S.C[id]) return S.C[id].name; return id; };
+  const yr = () => ctx.scen === 'france' ? 1944 : 1943;
   const pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
   const aC = id => { const n = cityName(id); return (/^[AÀ]/i.test(n) ? 'ad ' : 'a ') + n; };
 
@@ -17,11 +18,11 @@
       nations: { de: 'Germania', it: 'Italia', us: 'Stati Uniti', uk: 'Regno Unito', ca: 'Canada', fr: 'Francia Libera' },
       regions: { italy: { r1: 'Sicilia', r2: 'Sud', r3: 'Centro', r4: 'Nord' }, france: { r1: 'Normandia', r2: 'Bretagna e Loira', r3: 'Île-de-France', r4: 'Nord e Belgio' } },
       sides: { allies: 'Alleati', axis: 'Asse' },
-      sideDesc: { allies: 'Sbarca, avanza e consolida gli obiettivi prima che finisca il 1943.', axis: 'Difendi le coste e tieni la capitale fino alla fine del 1943.' },
-      scens: { italy: 'Italia 1943', france: 'Francia 1943' },
+      sideDesc: { allies: 'Sbarca, avanza e consolida gli obiettivi prima che finisca l\'anno.', axis: 'Difendi le coste e tieni la capitale fino alla fine dell\'anno.' },
+      scens: { italy: 'Italia 1943', france: 'Francia 1944' },
       scenDesc: {
         italy: 'Sicilia, lo Stretto, Salerno e Anzio: la risalita della penisola verso Roma.',
-        france: 'Ipotesi storica: lo sbarco in Normandia anticipato di un anno. Obiettivo Parigi.',
+        france: 'Lo sbarco in Normandia: da Utah, Omaha, Juno e Sword verso Parigi e Anversa.',
       },
       levels: {
         recluta: ['Recluta', '4 contrattacchi, primo schieramento leggero, 3 divisioni a testa, morale più resistente. Agli Alleati bastano 2 obiettivi.'],
@@ -60,7 +61,7 @@
         morale: 'Il morale migliora di 1.',
       },
       s: {
-        'title.game': 'FORTEZZA EUROPA', 'title.year': '1943',
+        'title.game': 'FORTEZZA EUROPA',
         'title.sub': 'Un gioco cooperativo nello stile di Pandemic. Scegli da che parte stare.',
         'title.side': 'SCEGLI LO SCHIERAMENTO', 'title.scen': 'SCEGLI LO SCENARIO', 'title.level': 'DIFFICOLTÀ', 'title.cmd': 'COMANDANTI', 'title.lang': 'LINGUA',
         'title.nCmd': p => p.n === 1 ? '1 comandante' : `${p.n} comandanti`,
@@ -144,7 +145,7 @@
         'log.lost': p => `${cityName(p.city)} perduta: la conquistano ${p.fname}.`, 'log.break': p => `SFONDAMENTO ${aC(p.city)}!`,
         'log.capture': p => `${cityName(p.city)} conquistata (${p.nname}).`,
         'end.capital': p => `${cityName(p.city)} è caduta. Il fronte crolla.`, 'end.morale': 'Il morale delle truppe è a pezzi: il comando ordina la ritirata.',
-        'end.axisHold': 'Il 1943 finisce e la linea ha tenuto. L\'offensiva alleata si è esaurita.', 'end.time': 'L\'inverno è arrivato e gli obiettivi non sono stati raggiunti. L\'offensiva si ferma.',
+        'end.axisHold': () => `Il ${yr()} finisce e la linea ha tenuto. L'offensiva alleata si è esaurita.`, 'end.time': 'L\'inverno è arrivato e gli obiettivi non sono stati raggiunti. L\'offensiva si ferma.',
         'end.alliesWin': 'Gli obiettivi sono consolidati. La liberazione è cominciata!', 'end.beachheads': 'Tutte le teste di ponte sono perdute: le truppe vengono evacuate.',
         'end.intoSea': 'Gli Alleati sono stati ricacciati in mare!',
         // reasons
@@ -162,7 +163,7 @@
         'rules': `<h3>Come si gioca</h3>
         <p>Gioco cooperativo: tutti i comandanti vincono o perdono insieme. Il nemico non ha un giocatore: si muove con un mazzo di carte, come i virus in <em>Pandemic</em>.</p>
         <h4>OBIETTIVI</h4><ul><li><b>Alleati:</b> raggiungete gli obiettivi ★, conquistateli e <b>consolidateli</b> (3 carte della loro regione). Vincete quando ne avete consolidati abbastanza, capitale compresa (2, 3 o 4 a seconda della difficoltà). Perdete se finisce il mazzo, se il morale crolla o se perdete tutte le città.</li>
-        <li><b>Asse:</b> tenete la capitale ♛ finché il mazzo comandanti non si esaurisce (fine del 1943), oppure ricacciate in mare tutte le unità alleate. Perdete se la capitale cade o se il morale crolla.</li></ul>
+        <li><b>Asse:</b> tenete la capitale ♛ finché il mazzo comandanti non si esaurisce (fine dell'anno), oppure ricacciate in mare tutte le unità alleate. Perdete se la capitale cade o se il morale crolla.</li></ul>
         <h4>IL TURNO</h4><ul><li><b>4 azioni</b> (anche ripetute).</li><li><b>Pesca 2 carte.</b> Una carta Contrattacco / Sbarco alza il tasso nemico, mette 3 unità nella città dell'ultima carta del mazzo nemico e rimescola gli scarti nemici in cima.</li><li><b>Fase nemica:</b> rivela tante carte quanto il tasso.</li></ul>
         <h4>AZIONI</h4><ul>
         <li><b>Muovi</b> in una città collegata con fino a 3 divisioni. Se entri con divisioni in una città senza nemici, la <b>conquisti</b> e ci compare la tua insegna.</li>
@@ -189,11 +190,11 @@
       nations: { de: 'Germany', it: 'Italy', us: 'United States', uk: 'United Kingdom', ca: 'Canada', fr: 'Free France' },
       regions: { italy: { r1: 'Sicily', r2: 'South', r3: 'Centre', r4: 'North' }, france: { r1: 'Normandy', r2: 'Brittany & Loire', r3: 'Île-de-France', r4: 'North & Belgium' } },
       sides: { allies: 'Allies', axis: 'Axis' },
-      sideDesc: { allies: 'Land, advance and secure the objectives before 1943 is over.', axis: 'Defend the coast and hold the capital until the end of 1943.' },
-      scens: { italy: 'Italy 1943', france: 'France 1943' },
+      sideDesc: { allies: 'Land, advance and secure the objectives before the year is over.', axis: 'Defend the coast and hold the capital until the end of the year.' },
+      scens: { italy: 'Italy 1943', france: 'France 1944' },
       scenDesc: {
         italy: 'Sicily, the Strait, Salerno and Anzio: the long climb up the peninsula to Rome.',
-        france: 'What-if: the Normandy landings brought forward by a year. Objective: Paris.',
+        france: 'D-Day in Normandy: from Utah, Omaha, Juno and Sword to Paris and Antwerp.',
       },
       levels: {
         recluta: ['Recruit', '4 counter-attacks, lighter starting deployment, 3 divisions each, sturdier morale. The Allies need only 2 objectives.'],
@@ -232,7 +233,7 @@
         morale: 'Morale improves by 1.',
       },
       s: {
-        'title.game': 'FORTRESS EUROPE', 'title.year': '1943',
+        'title.game': 'FORTRESS EUROPE',
         'title.sub': 'A cooperative game in the style of Pandemic. Choose your side.',
         'title.side': 'CHOOSE YOUR SIDE', 'title.scen': 'CHOOSE THE SCENARIO', 'title.level': 'DIFFICULTY', 'title.cmd': 'COMMANDERS', 'title.lang': 'LANGUAGE',
         'title.nCmd': p => p.n === 1 ? '1 commander' : `${p.n} commanders`,
@@ -315,7 +316,7 @@
         'log.lost': p => `${cityName(p.city)} lost to the ${p.fname}.`, 'log.break': p => `BREAKTHROUGH at ${cityName(p.city)}!`,
         'log.capture': p => `${cityName(p.city)} captured (${p.nname}).`,
         'end.capital': p => `${cityName(p.city)} has fallen. The front collapses.`, 'end.morale': 'Troop morale is shattered: command orders a retreat.',
-        'end.axisHold': '1943 is over and the line has held. The Allied offensive has run out of steam.', 'end.time': 'Winter has come and the objectives were not reached. The offensive grinds to a halt.',
+        'end.axisHold': () => `${yr()} is over and the line has held. The Allied offensive has run out of steam.`, 'end.time': 'Winter has come and the objectives were not reached. The offensive grinds to a halt.',
         'end.alliesWin': 'The objectives are secured. Liberation has begun!', 'end.beachheads': 'Every beachhead is lost: the troops are evacuated.',
         'end.intoSea': 'The Allies have been thrown back into the sea!',
         'why.over': 'The game is over.', 'why.notActions': 'Not in the action phase.', 'why.handLimit': 'Resolve the hand limit first.', 'why.noActions': 'No actions left.',
@@ -332,7 +333,7 @@
         'rules': `<h3>How to play</h3>
         <p>Cooperative: all commanders win or lose together. The enemy has no player: it moves with a deck of cards, like the diseases in <em>Pandemic</em>.</p>
         <h4>GOALS</h4><ul><li><b>Allies:</b> reach the ★ objectives, capture them and <b>secure</b> them (3 cards of their region). You win when enough are secured, including the capital (2, 3 or 4 depending on difficulty). You lose if the deck runs out, morale collapses or you lose every city.</li>
-        <li><b>Axis:</b> hold the ♛ capital until the commanders' deck runs out (the end of 1943), or throw every Allied unit back into the sea. You lose if the capital falls or morale collapses.</li></ul>
+        <li><b>Axis:</b> hold the ♛ capital until the commanders' deck runs out (the end of the year), or throw every Allied unit back into the sea. You lose if the capital falls or morale collapses.</li></ul>
         <h4>THE TURN</h4><ul><li><b>4 actions</b> (repeats allowed).</li><li><b>Draw 2 cards.</b> A Counter-attack / Landing card raises the enemy rate, puts 3 units on the city of the bottom enemy card and shuffles the enemy discard back on top.</li><li><b>Enemy phase:</b> flip as many cards as the rate.</li></ul>
         <h4>ACTIONS</h4><ul>
         <li><b>Move</b> to a connected city with up to 3 divisions. Entering an enemy-free city with divisions <b>captures</b> it and your insignia appears.</li>
